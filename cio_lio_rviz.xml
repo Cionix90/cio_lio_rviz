@@ -1,0 +1,5 @@
+<library path="cio_lio_map_display">
+  <class type="cio_lio_rviz::CioLioMapDisplay" base_class_type="rviz_common::Display">
+    <description></description>
+  </class>
+</library>
