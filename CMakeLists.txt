@@ -12,6 +12,7 @@ find_package(rviz_common REQUIRED)
 find_package(rviz_rendering REQUIRED)
 find_package(pluginlib REQUIRED)
 find_package(Eigen3 REQUIRED)
+find_package(ament_index_cpp REQUIRED)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_AUTOMOC ON)
@@ -29,6 +30,7 @@ ament_target_dependencies(cio_lio_map_display
     rviz_rendering
     pluginlib
     cio_lio_msgs
+    ament_index_cpp
     Eigen3
 )
 install(TARGETS cio_lio_map_display
@@ -43,6 +45,8 @@ install(DIRECTORY include/
 install(FILES cio_lio_rviz.xml
         DESTINATION share/${PROJECT_NAME}
 )
+
+
 ament_export_include_directories(include)
 ament_export_targets(export_cio_lio_rviz)
 pluginlib_export_plugin_description_file(rviz_common cio_lio_rviz.xml)
