@@ -172,7 +172,10 @@ namespace cio_lio_rviz {
             if (solver.info() != Eigen::Success) continue;
 
             const Eigen::Vector3d ev = solver.eigenvalues();
-            const Eigen::Matrix3d evec = solver.eigenvectors();
+            Eigen::Matrix3d evec = solver.eigenvectors();
+            if (evec.determinant() < 0) {
+                evec.col(0) *= -1.0;  // forza determinante = +1 (rotazione propria)
+            }
 
             const double sx = std::max(std::sqrt(std::abs(ev(0))), 1e-6);
             const double sy = std::max(std::sqrt(std::abs(ev(1))), 1e-6);
